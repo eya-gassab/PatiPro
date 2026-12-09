@@ -173,6 +173,9 @@ public class IngredientFormActivity extends AppCompatActivity {
     }
 
     private void showDeleteRefused(int recipeCount) {
+        if (isFinishing() || isDestroyed()) {
+            return; // écran fermé pendant la vérification : pas de dialogue possible
+        }
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.delete_impossible_title)
                 .setMessage(getResources().getQuantityString(

@@ -19,6 +19,7 @@ import com.eyagassab.patipro.data.entity.Ingredient;
 import com.eyagassab.patipro.data.entity.OrderStatus;
 import com.eyagassab.patipro.data.entity.Recipe;
 import com.eyagassab.patipro.data.entity.RecipeIngredient;
+import com.eyagassab.patipro.data.model.OrderWithCost;
 import com.eyagassab.patipro.data.model.RecipeIngredientDetail;
 import com.eyagassab.patipro.data.model.RecipeWithCost;
 
@@ -206,8 +207,22 @@ public class PatisserieRepository {
 
     // ---------------------------------------------------------------- Commandes
 
-    public LiveData<List<CustomerOrder>> getOrders() {
-        return orderDao.getAll();
+    /**
+     * Commandes (triées par date de livraison) avec leurs montants calculés à la volée :
+     * recalculées dès qu'une commande, une recette ou un prix d'ingrédient change.
+     */
+    public LiveData<List<OrderWithCost>> getOrdersWithCost() {
+        LiveData<List<CustomerOrder>> orders = orderDao.getAll();
+        LiveData<List<RecipeWithCost>> recipes = getRecipesWithCost();
+        MediatorLiveData<List<OrderWithCost>> result = new MediatorLiveData<>();
+        Runnable combine = () -> {
+            if (orders.getValue() != null && recipes.getValue() != null) {
+                result.setValue(OrderWithCost.combine(orders.getValue(), recipes.getValue()));
+            }
+        };
+        result.addSource(orders, ignored -> combine.run());
+        result.addSource(recipes, ignored -> combine.run());
+        return result;
     }
 
     public LiveData<CustomerOrder> getOrder(long id) {

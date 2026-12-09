@@ -6,6 +6,8 @@ import android.widget.Filter;
 
 import androidx.annotation.NonNull;
 
+import com.eyagassab.patipro.R;
+
 import java.util.List;
 
 /**
@@ -18,7 +20,7 @@ public class NoFilterArrayAdapter<T> extends ArrayAdapter<T> {
     private final List<T> items;
 
     public NoFilterArrayAdapter(@NonNull Context context, @NonNull List<T> items) {
-        super(context, com.google.android.material.R.layout.m3_auto_complete_simple_item, items);
+        super(context, R.layout.item_dropdown, items);
         this.items = items;
     }
 

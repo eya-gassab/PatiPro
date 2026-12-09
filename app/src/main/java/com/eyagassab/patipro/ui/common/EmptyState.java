@@ -24,4 +24,10 @@ public final class EmptyState {
         button.setText(action);
         button.setOnClickListener(onAction);
     }
+
+    /** Change le texte de l'état vide et affiche ou masque son bouton d'action. */
+    public static void setMessage(View emptyState, @StringRes int text, boolean showAction) {
+        ((TextView) emptyState.findViewById(R.id.empty_text)).setText(text);
+        emptyState.findViewById(R.id.empty_action).setVisibility(showAction ? View.VISIBLE : View.GONE);
+    }
 }

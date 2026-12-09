@@ -78,10 +78,9 @@ public class RecipeDetailActivity extends AppCompatActivity {
         this.<TextView>findViewById(R.id.suggested_label).setText(
                 getString(R.string.recipe_suggested_with_margin, QuantityFormat.percent(recipe.marginPercent)));
         this.<TextView>findViewById(R.id.suggested_price).setText(MoneyFormat.format(cost.suggestedPrice));
-        this.<TextView>findViewById(R.id.summary).setText(
-                getResources().getQuantityString(R.plurals.portions_count, recipe.portions, recipe.portions)
-                        + " · " + getString(R.string.recipe_cost_per_portion) + " "
-                        + MoneyFormat.format(cost.costPerPortion));
+        this.<TextView>findViewById(R.id.summary).setText(getString(R.string.recipe_detail_summary,
+                getResources().getQuantityString(R.plurals.portions_count, recipe.portions, recipe.portions),
+                MoneyFormat.format(cost.costPerPortion)));
 
         showLines(detail.lines, cost.costPrice);
         this.<TextView>findViewById(R.id.ingredients_cost).setText(MoneyFormat.format(cost.ingredientsCost));
@@ -123,7 +122,7 @@ public class RecipeDetailActivity extends AppCompatActivity {
                             if (orderCount == 0) {
                                 Toast.makeText(this, R.string.recipe_deleted, Toast.LENGTH_SHORT).show();
                                 finish();
-                            } else {
+                            } else if (!isFinishing() && !isDestroyed()) {
                                 new MaterialAlertDialogBuilder(this)
                                         .setTitle(R.string.delete_impossible_title)
                                         .setMessage(getResources().getQuantityString(

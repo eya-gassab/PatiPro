@@ -4,6 +4,7 @@
     <dimen name="space_1">8dp</dimen>
     <dimen name="space_2">16dp</dimen>
     <dimen name="space_3">24dp</dimen>
+    <dimen name="space_4">32dp</dimen>
     <!-- Marge basse des listes pour ne pas être masquées par le bouton flottant -->
     <dimen name="list_bottom_padding">96dp</dimen>
 </resources>

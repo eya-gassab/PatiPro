@@ -1,5 +1,6 @@
 package com.eyagassab.patipro;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -16,6 +17,7 @@ import androidx.fragment.app.Fragment;
 
 import com.eyagassab.patipro.ui.dashboard.DashboardFragment;
 import com.eyagassab.patipro.ui.ingredients.IngredientsFragment;
+import com.eyagassab.patipro.ui.onboarding.OnboardingActivity;
 import com.eyagassab.patipro.ui.orders.OrdersFragment;
 import com.eyagassab.patipro.ui.recipes.RecipesFragment;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -33,6 +35,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (OnboardingActivity.shouldShow(this)) {
+            // Premier lancement : présentation de l'application avant les onglets.
+            startActivity(new Intent(this, OnboardingActivity.class));
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this,
                 SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
                 SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
@@ -52,14 +60,18 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setOnItemReselectedListener(item -> { });
 
         // Après une rotation, le fragment affiché est restauré par le FragmentManager.
+        // (setSelectedItemId ne déclencherait rien : le premier onglet est déjà sélectionné.)
         if (savedInstanceState == null) {
-            bottomNav.setSelectedItemId(R.id.nav_dashboard);
+            onTabSelected(bottomNav.getMenu().findItem(R.id.nav_dashboard));
         }
     }
 
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
+        if (toolbar == null) {
+            return; // redirigé vers l'écran d'accueil
+        }
         // L'onglet sélectionné n'est restauré qu'après onCreate : on synchronise le titre ici.
         toolbar.setTitle(bottomNav.getMenu().findItem(bottomNav.getSelectedItemId()).getTitle());
     }

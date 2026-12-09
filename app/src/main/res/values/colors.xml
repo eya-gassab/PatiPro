@@ -21,4 +21,5 @@
     <color name="status_ready">#FF1565C0</color>
     <color name="status_delivered">#FF2E7D32</color>
     <color name="status_loss">#FFC62828</color>
+    <color name="alert_container">#FFFFDAD6</color>
 </resources>

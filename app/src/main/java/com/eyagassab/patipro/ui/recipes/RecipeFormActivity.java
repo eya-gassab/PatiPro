@@ -264,7 +264,7 @@ public class RecipeFormActivity extends AppCompatActivity {
         valid &= recipeLines != null;
 
         if (!valid) {
-            Toast.makeText(this, R.string.recipe_form_errors, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.form_errors, Toast.LENGTH_SHORT).show();
             return;
         }
         String notes = Forms.text(notesLayout);

@@ -1,6 +1,14 @@
 <resources>
     <string name="app_name">PâtiPro</string>
 
+    <!-- Écran d'accueil (premier lancement) -->
+    <string name="onboarding_title">Calculez le vrai prix de vos gâteaux</string>
+    <string name="onboarding_point_cost">Saisissez le prix de vos ingrédients : PâtiPro calcule le prix de revient exact de chaque gâteau.</string>
+    <string name="onboarding_point_price">Obtenez un prix de vente conseillé et soyez alertée en cas de vente à perte.</string>
+    <string name="onboarding_point_orders">Suivez vos commandes, vos livraisons et les acomptes encaissés au même endroit.</string>
+    <string name="onboarding_demo_note">Des exemples (ingrédients, recettes, commandes) sont déjà chargés : explorez-les, modifiez-les ou supprimez-les librement.</string>
+    <string name="onboarding_start">Commencer</string>
+
     <!-- Navigation principale -->
     <string name="nav_dashboard">Tableau de bord</string>
     <string name="nav_orders">Commandes</string>
@@ -18,6 +26,7 @@
     <string name="error_positive">Saisissez un nombre supérieur à 0</string>
     <string name="error_not_negative">Saisissez un nombre positif ou nul</string>
     <string name="error_invalid_number">Nombre invalide</string>
+    <string name="form_errors">Corrigez les champs en rouge</string>
     <string name="delete_impossible_title">Suppression impossible</string>
     <string name="currency_suffix">DT</string>
 
@@ -47,6 +56,7 @@
     <!-- Recettes : liste -->
     <string name="recipes_empty">Aucune recette.\nAjoutez votre premier gâteau pour connaître son vrai prix de revient.</string>
     <string name="recipe_add">Nouvelle recette</string>
+    <string name="recipe_list_subtitle">%1$s · %2$s</string>
     <string name="recipe_cost_price">Prix de revient</string>
     <string name="recipe_suggested_price">Prix conseillé</string>
     <string name="recipe_cost_per_portion">Coût par part</string>
@@ -62,6 +72,7 @@
     <string name="recipe_delete_title">Supprimer cette recette ?</string>
     <string name="recipe_delete_message">« %1$s » et sa liste d\'ingrédients seront définitivement supprimés.</string>
     <string name="recipe_deleted">Recette supprimée</string>
+    <string name="recipe_detail_summary">%1$s · coût par part %2$s</string>
     <string name="recipe_rounding_note">Arrondi au 0,500 DT supérieur</string>
 
     <!-- Recettes : formulaire -->
@@ -83,7 +94,6 @@
     <string name="recipe_error_duplicate_ingredient">Déjà dans la recette</string>
     <string name="recipe_error_portions">Au moins 1 part</string>
     <string name="recipe_saved">Recette enregistrée</string>
-    <string name="recipe_form_errors">Corrigez les champs en rouge</string>
 
     <plurals name="portions_count">
         <item quantity="one">%d part</item>
@@ -101,4 +111,100 @@
         <item quantity="one">Cette recette est liée à %d commande. Supprimez d\'abord cette commande.</item>
         <item quantity="other">Cette recette est liée à %d commandes. Supprimez d\'abord ces commandes.</item>
     </plurals>
+    <!-- Statuts de commande -->
+    <string name="status_to_prepare">À préparer</string>
+    <string name="status_ready">Prête</string>
+    <string name="status_delivered">Livrée</string>
+    <string name="loss_badge_amount">Vente à perte · %1$s</string>
+
+    <!-- Dates relatives -->
+    <string name="date_today">Aujourd\'hui</string>
+    <string name="date_tomorrow">Demain</string>
+    <string name="date_yesterday">Hier</string>
+    <plurals name="date_in_days">
+        <item quantity="one">Dans %d jour</item>
+        <item quantity="other">Dans %d jours</item>
+    </plurals>
+    <plurals name="date_days_late">
+        <item quantity="one">En retard de %d jour</item>
+        <item quantity="other">En retard de %d jours</item>
+    </plurals>
+    <string name="date_with_relative">%1$s · %2$s</string>
+
+    <!-- Commandes : liste -->
+    <string name="orders_empty">Aucune commande.\nAjoutez votre première commande pour suivre livraisons et acomptes.</string>
+    <string name="orders_empty_filter">Aucune commande dans ce filtre.</string>
+    <string name="order_add">Nouvelle commande</string>
+    <string name="filter_all">Toutes</string>
+    <string name="filter_to_prepare">À préparer</string>
+    <string name="filter_ready">Prêtes</string>
+    <string name="filter_delivered">Livrées</string>
+    <string name="filter_unpaid">Non soldées</string>
+    <string name="filter_with_count">%1$s (%2$d)</string>
+    <string name="order_recipe_quantity">%1$s × %2$d</string>
+    <string name="order_remaining">Reste %1$s</string>
+    <string name="order_settled">Soldée</string>
+    <string name="action_mark_ready">Marquer prête</string>
+    <string name="action_mark_delivered">Marquer livrée</string>
+    <string name="action_settle">Encaisser le reste</string>
+    <string name="action_undo">Annuler</string>
+    <string name="order_marked_ready">Commande de %1$s marquée prête</string>
+    <string name="order_marked_delivered">Commande de %1$s marquée livrée</string>
+    <string name="order_settled_message">%1$s encaissés pour %2$s</string>
+
+    <!-- Commandes : formulaire -->
+    <string name="order_edit">Modifier la commande</string>
+    <string name="order_client_name">Nom de la cliente</string>
+    <string name="order_client_phone">Téléphone (facultatif)</string>
+    <string name="order_recipe">Gâteau</string>
+    <string name="order_quantity">Quantité</string>
+    <string name="order_delivery_date">Date de livraison</string>
+    <string name="order_sale_price">Prix total convenu</string>
+    <string name="order_suggested_price_helper">Prix conseillé : %1$s</string>
+    <string name="order_apply_suggested_price">Appliquer le prix conseillé</string>
+    <string name="order_amount_paid">Acompte déjà encaissé</string>
+    <string name="order_status">Statut</string>
+    <string name="order_no_recipe">Aucune recette enregistrée. Créez d\'abord un gâteau dans l\'onglet « Recettes ».</string>
+    <string name="order_total_cost">Coût de revient</string>
+    <string name="order_profit">Bénéfice</string>
+    <string name="order_remaining_label">Reste à payer</string>
+    <string name="order_loss_warning">Vente à perte : le prix ne couvre pas le coût de revient.</string>
+    <string name="order_error_choose_recipe">Choisissez un gâteau</string>
+    <string name="order_error_quantity">Au moins 1 gâteau</string>
+    <string name="order_error_paid_too_high">L\'acompte ne peut pas dépasser le prix</string>
+    <string name="order_loss_dialog_title">Vente à perte</string>
+    <string name="order_loss_dialog_message">Le prix convenu (%1$s) est inférieur au coût de revient (%2$s).\n\nVous perdrez %3$s sur cette commande. Enregistrer quand même ?</string>
+    <string name="order_loss_dialog_confirm">Enregistrer quand même</string>
+    <string name="order_loss_dialog_cancel">Modifier le prix</string>
+    <string name="order_saved">Commande enregistrée</string>
+    <string name="order_delete_title">Supprimer cette commande ?</string>
+    <string name="order_delete_message">La commande de %1$s sera définitivement supprimée.</string>
+    <string name="order_deleted">Commande supprimée</string>
+
+    <!-- Tableau de bord -->
+    <string name="dashboard_outstanding">Reste à encaisser</string>
+    <string name="dashboard_outstanding_detail">Acomptes et soldes non payés</string>
+    <string name="dashboard_month_revenue">Chiffre d\'affaires de %1$s</string>
+    <string name="dashboard_month_profit">Bénéfice estimé de %1$s</string>
+    <plurals name="dashboard_month_orders">
+        <item quantity="one">%d commande ce mois-ci</item>
+        <item quantity="other">%d commandes ce mois-ci</item>
+    </plurals>
+    <string name="dashboard_month_profit_detail">Prix de vente − coût de revient</string>
+    <string name="dashboard_late">Commandes en retard</string>
+    <string name="dashboard_late_detail_none">Tout est à jour</string>
+    <string name="dashboard_late_detail">Date passée, pas encore livrées</string>
+    <string name="dashboard_losses">Ventes à perte</string>
+    <string name="dashboard_losses_detail_none">Aucune commande à perte</string>
+    <string name="dashboard_losses_detail">Prix inférieur au coût de revient</string>
+    <string name="dashboard_best_recipe">Recette la plus rentable</string>
+    <string name="dashboard_best_recipe_detail">Marge réelle moyenne : %1$s</string>
+    <string name="dashboard_best_recipe_none">Pas encore de commande</string>
+    <string name="dashboard_no_value">—</string>
+    <string name="dashboard_upcoming_title">À livrer dans les 7 prochains jours</string>
+    <plurals name="dashboard_upcoming_more">
+        <item quantity="one">+ %d autre livraison dans l\'onglet Commandes</item>
+        <item quantity="other">+ %d autres livraisons dans l\'onglet Commandes</item>
+    </plurals>
+    <string name="dashboard_upcoming_empty">Rien à livrer cette semaine.</string>
 </resources>

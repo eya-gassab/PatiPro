@@ -22,6 +22,9 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.ingredients.IngredientFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -30,6 +33,10 @@
             android:exported="false" />
         <activity
             android:name=".ui.recipes.RecipeFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.orders.OrderFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

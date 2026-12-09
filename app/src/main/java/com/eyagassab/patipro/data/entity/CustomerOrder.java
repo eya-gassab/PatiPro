@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
+import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
@@ -45,4 +46,22 @@ public class CustomerOrder {
 
     /** Date de création (timestamp). */
     public long createdAt;
+
+    public CustomerOrder() {
+    }
+
+    /** Copie d'une commande (permet d'annuler une action rapide). */
+    @Ignore
+    public CustomerOrder(@NonNull CustomerOrder other) {
+        id = other.id;
+        clientName = other.clientName;
+        clientPhone = other.clientPhone;
+        recipeId = other.recipeId;
+        quantity = other.quantity;
+        deliveryDate = other.deliveryDate;
+        salePrice = other.salePrice;
+        amountPaid = other.amountPaid;
+        status = other.status;
+        createdAt = other.createdAt;
+    }
 }

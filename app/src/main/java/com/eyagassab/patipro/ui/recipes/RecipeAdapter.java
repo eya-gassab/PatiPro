@@ -42,9 +42,9 @@ public class RecipeAdapter extends ListAdapter<RecipeWithCost, RecipeAdapter.Vie
         RecipeWithCost item = getItem(position);
         Resources res = holder.itemView.getResources();
         holder.name.setText(item.recipe.name);
-        holder.subtitle.setText(res.getQuantityString(R.plurals.portions_count, item.recipe.portions,
-                item.recipe.portions) + " · " + res.getQuantityString(R.plurals.ingredients_count,
-                item.ingredientCount, item.ingredientCount));
+        holder.subtitle.setText(res.getString(R.string.recipe_list_subtitle,
+                res.getQuantityString(R.plurals.portions_count, item.recipe.portions, item.recipe.portions),
+                res.getQuantityString(R.plurals.ingredients_count, item.ingredientCount, item.ingredientCount)));
         holder.costPrice.setText(MoneyFormat.format(item.costPrice));
         holder.costPerPortion.setText(MoneyFormat.format(item.costPerPortion));
         holder.suggestedPrice.setText(MoneyFormat.format(item.suggestedPrice));
