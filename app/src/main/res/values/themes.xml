@@ -1,0 +1,32 @@
+<resources>
+    <!-- Thème clair Material 3 de l'application -->
+    <style name="Base.Theme.PatiPro" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/raspberry</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/raspberry_light</item>
+        <item name="colorOnPrimaryContainer">@color/raspberry_dark</item>
+        <item name="colorSecondary">@color/chocolate</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/chocolate_light</item>
+        <item name="colorOnSecondaryContainer">@color/chocolate_dark</item>
+        <item name="colorError">@color/status_loss</item>
+        <item name="android:colorBackground">@color/cream</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/cream</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_variant</item>
+        <item name="colorSurfaceContainerLow">@color/white</item>
+        <item name="colorSurfaceContainer">@color/cream_container</item>
+        <item name="colorSurfaceContainerHigh">@color/cream_container_high</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="materialCardViewStyle">@style/Widget.PatiPro.Card</item>
+    </style>
+
+    <style name="Theme.PatiPro" parent="Base.Theme.PatiPro" />
+
+    <!-- Cartes arrondies (16dp) -->
+    <style name="Widget.PatiPro.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">16dp</item>
+    </style>
+</resources>

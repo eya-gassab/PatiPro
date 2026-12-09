@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">PâtiPro</string>
+
+    <!-- Navigation principale -->
+    <string name="nav_dashboard">Tableau de bord</string>
+    <string name="nav_orders">Commandes</string>
+    <string name="nav_recipes">Recettes</string>
+    <string name="nav_ingredients">Ingrédients</string>
+</resources>

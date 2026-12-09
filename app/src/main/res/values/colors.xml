@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette PâtiPro : rose framboise, chocolat, fond crème -->
+    <color name="raspberry">#FFC2185B</color>
+    <color name="raspberry_light">#FFFFD9E3</color>
+    <color name="raspberry_dark">#FF3F0019</color>
+    <color name="chocolate">#FF6D4C41</color>
+    <color name="chocolate_light">#FFF3DED6</color>
+    <color name="chocolate_dark">#FF2C1510</color>
+    <color name="cream">#FFFFF8F5</color>
+    <color name="cream_container">#FFFBEDE8</color>
+    <color name="cream_container_high">#FFF6E5DF</color>
+    <color name="ink">#FF241A1B</color>
+    <color name="ink_variant">#FF574145</color>
+    <color name="outline">#FF8A7175</color>
+    <color name="outline_variant">#FFDDBFC4</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Statuts de commande et alertes -->
+    <color name="status_to_prepare">#FFEF6C00</color>
+    <color name="status_ready">#FF1565C0</color>
+    <color name="status_delivered">#FF2E7D32</color>
+    <color name="status_loss">#FFC62828</color>
+</resources>
