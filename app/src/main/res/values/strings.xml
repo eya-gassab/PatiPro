@@ -6,4 +6,99 @@
     <string name="nav_orders">Commandes</string>
     <string name="nav_recipes">Recettes</string>
     <string name="nav_ingredients">Ingrédients</string>
+
+    <!-- Commun -->
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_back">Retour</string>
+    <string name="action_ok">Compris</string>
+    <string name="error_required">Champ obligatoire</string>
+    <string name="error_positive">Saisissez un nombre supérieur à 0</string>
+    <string name="error_not_negative">Saisissez un nombre positif ou nul</string>
+    <string name="error_invalid_number">Nombre invalide</string>
+    <string name="delete_impossible_title">Suppression impossible</string>
+    <string name="currency_suffix">DT</string>
+
+    <!-- Ingrédients -->
+    <string name="ingredients_empty">Aucun ingrédient.\nAjoutez vos achats (farine, beurre…) avec leur prix pour calculer le coût de vos gâteaux.</string>
+    <string name="ingredient_add">Nouvel ingrédient</string>
+    <string name="ingredient_edit">Modifier l\'ingrédient</string>
+    <string name="ingredient_pack">Paquet de %1$s · %2$s</string>
+    <string name="ingredient_unit_cost">%1$s / %2$s</string>
+    <string name="ingredient_unit_cost_bulk">%1$s / %2$s (%3$s / %4$s)</string>
+    <string name="ingredient_name">Nom de l\'ingrédient</string>
+    <string name="ingredient_unit">Unité</string>
+    <string name="ingredient_pack_quantity">Quantité du paquet</string>
+    <string name="ingredient_pack_quantity_helper">Ex. 1000 pour un paquet de 1 kg</string>
+    <string name="ingredient_pack_price">Prix du paquet</string>
+    <string name="ingredient_form_hint">Indiquez ce que vous achetez : la quantité du paquet et son prix. PâtiPro en déduit le coût de chaque gramme, millilitre ou pièce.</string>
+    <string name="ingredient_unit_cost_preview">Coût unitaire : %1$s</string>
+    <string name="ingredient_unit_cost_preview_empty">Coût unitaire : saisissez la quantité et le prix</string>
+    <string name="ingredient_name_taken">Un ingrédient porte déjà ce nom</string>
+    <string name="ingredient_delete_title">Supprimer cet ingrédient ?</string>
+    <string name="ingredient_delete_message">« %1$s » sera définitivement supprimé.</string>
+    <string name="ingredient_deleted">Ingrédient supprimé</string>
+    <string name="ingredient_saved">Ingrédient enregistré</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_liter">L</string>
+
+    <!-- Recettes : liste -->
+    <string name="recipes_empty">Aucune recette.\nAjoutez votre premier gâteau pour connaître son vrai prix de revient.</string>
+    <string name="recipe_add">Nouvelle recette</string>
+    <string name="recipe_cost_price">Prix de revient</string>
+    <string name="recipe_suggested_price">Prix conseillé</string>
+    <string name="recipe_cost_per_portion">Coût par part</string>
+
+    <!-- Recettes : détail -->
+    <string name="recipe_detail_breakdown">Décomposition des coûts</string>
+    <string name="recipe_detail_no_ingredient">Aucun ingrédient dans cette recette.</string>
+    <string name="recipe_extra_costs">Frais annexes</string>
+    <string name="recipe_extra_costs_detail">Emballage, boîte, gaz / électricité</string>
+    <string name="recipe_ingredients_cost">Coût des ingrédients</string>
+    <string name="recipe_suggested_with_margin">Prix conseillé (marge %1$s)</string>
+    <string name="recipe_notes">Notes</string>
+    <string name="recipe_delete_title">Supprimer cette recette ?</string>
+    <string name="recipe_delete_message">« %1$s » et sa liste d\'ingrédients seront définitivement supprimés.</string>
+    <string name="recipe_deleted">Recette supprimée</string>
+    <string name="recipe_rounding_note">Arrondi au 0,500 DT supérieur</string>
+
+    <!-- Recettes : formulaire -->
+    <string name="recipe_edit">Modifier la recette</string>
+    <string name="recipe_name">Nom du gâteau</string>
+    <string name="recipe_portions">Nombre de parts</string>
+    <string name="recipe_extra_costs_hint">Frais annexes</string>
+    <string name="recipe_extra_costs_helper">Emballage, boîte, gaz…</string>
+    <string name="recipe_margin_label">Marge souhaitée : %1$s</string>
+    <string name="recipe_notes_hint">Notes (facultatif)</string>
+    <string name="recipe_ingredients_title">Ingrédients</string>
+    <string name="recipe_add_ingredient">Ajouter un ingrédient</string>
+    <string name="recipe_line_ingredient">Ingrédient</string>
+    <string name="recipe_line_quantity">Quantité</string>
+    <string name="recipe_line_remove">Retirer cet ingrédient</string>
+    <string name="recipe_no_ingredient_available">Aucun ingrédient enregistré. Ajoutez d\'abord vos ingrédients dans l\'onglet « Ingrédients ».</string>
+    <string name="recipe_error_no_line">Ajoutez au moins un ingrédient</string>
+    <string name="recipe_error_choose_ingredient">Choisissez un ingrédient</string>
+    <string name="recipe_error_duplicate_ingredient">Déjà dans la recette</string>
+    <string name="recipe_error_portions">Au moins 1 part</string>
+    <string name="recipe_saved">Recette enregistrée</string>
+    <string name="recipe_form_errors">Corrigez les champs en rouge</string>
+
+    <plurals name="portions_count">
+        <item quantity="one">%d part</item>
+        <item quantity="other">%d parts</item>
+    </plurals>
+    <plurals name="ingredients_count">
+        <item quantity="one">%d ingrédient</item>
+        <item quantity="other">%d ingrédients</item>
+    </plurals>
+    <plurals name="ingredient_used_in_recipes">
+        <item quantity="one">Cet ingrédient est utilisé dans %d recette. Retirez-le d\'abord de cette recette.</item>
+        <item quantity="other">Cet ingrédient est utilisé dans %d recettes. Retirez-le d\'abord de ces recettes.</item>
+    </plurals>
+    <plurals name="recipe_used_in_orders">
+        <item quantity="one">Cette recette est liée à %d commande. Supprimez d\'abord cette commande.</item>
+        <item quantity="other">Cette recette est liée à %d commandes. Supprimez d\'abord ces commandes.</item>
+    </plurals>
 </resources>

@@ -30,9 +30,9 @@ public interface IngredientDao {
     @Query("SELECT * FROM ingredients WHERE id = :id")
     LiveData<Ingredient> getById(long id);
 
-    /** Nombre d'autres ingrédients portant déjà ce nom (casse ignorée). */
-    @Query("SELECT COUNT(*) FROM ingredients WHERE name = :name COLLATE NOCASE AND id != :excludedId")
-    int countWithName(String name, long excludedId);
+    /** Noms des autres ingrédients (pour vérifier l'unicité, accents et casse compris). */
+    @Query("SELECT name FROM ingredients WHERE id != :excludedId")
+    List<String> getOtherNames(long excludedId);
 
     /** Nombre de recettes distinctes qui utilisent cet ingrédient. */
     @Query("SELECT COUNT(DISTINCT recipeId) FROM recipe_ingredients WHERE ingredientId = :ingredientId")

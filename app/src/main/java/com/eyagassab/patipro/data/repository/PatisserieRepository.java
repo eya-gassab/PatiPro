@@ -6,6 +6,8 @@ import android.os.Looper;
 
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
+import androidx.lifecycle.Transformations;
 
 import com.eyagassab.patipro.data.dao.IngredientDao;
 import com.eyagassab.patipro.data.dao.OrderDao;
@@ -18,10 +20,15 @@ import com.eyagassab.patipro.data.entity.OrderStatus;
 import com.eyagassab.patipro.data.entity.Recipe;
 import com.eyagassab.patipro.data.entity.RecipeIngredient;
 import com.eyagassab.patipro.data.model.RecipeIngredientDetail;
+import com.eyagassab.patipro.data.model.RecipeWithCost;
 
+import java.text.Collator;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Function;
 
 /**
  * Point d'accès unique aux données pour les ViewModels.
@@ -68,8 +75,9 @@ public class PatisserieRepository {
 
     // ---------------------------------------------------------------- Ingrédients
 
+    /** Ingrédients triés par ordre alphabétique français. */
     public LiveData<List<Ingredient>> getIngredients() {
-        return ingredientDao.getAll();
+        return sortedByName(ingredientDao.getAll(), ingredient -> ingredient.name);
     }
 
     public LiveData<Ingredient> getIngredient(long id) {
@@ -84,10 +92,12 @@ public class PatisserieRepository {
     public void saveIngredient(Ingredient ingredient, @Nullable ResultCallback<Boolean> callback) {
         executor.execute(() -> {
             boolean saved = database.runInTransaction(() -> {
-                if (ingredientDao.countWithName(ingredient.name.trim(), ingredient.id) > 0) {
-                    return false;
-                }
                 ingredient.name = ingredient.name.trim();
+                for (String other : ingredientDao.getOtherNames(ingredient.id)) {
+                    if (other.trim().equalsIgnoreCase(ingredient.name)) {
+                        return false;
+                    }
+                }
                 if (ingredient.id == 0) {
                     ingredient.id = ingredientDao.insert(ingredient);
                 } else {
@@ -119,22 +129,36 @@ public class PatisserieRepository {
 
     // ---------------------------------------------------------------- Recettes
 
+    /** Recettes triées par ordre alphabétique français. */
     public LiveData<List<Recipe>> getRecipes() {
-        return recipeDao.getAll();
+        return sortedByName(recipeDao.getAll(), recipe -> recipe.name);
     }
 
     public LiveData<Recipe> getRecipe(long id) {
         return recipeDao.getById(id);
     }
 
+    /**
+     * Recettes avec leurs coûts calculés à la volée : la liste est recalculée dès qu'une
+     * recette, une ligne d'ingrédient ou le prix d'un ingrédient change.
+     */
+    public LiveData<List<RecipeWithCost>> getRecipesWithCost() {
+        LiveData<List<Recipe>> recipes = getRecipes();
+        LiveData<List<RecipeIngredientDetail>> lines = recipeIngredientDao.getAllDetails();
+        MediatorLiveData<List<RecipeWithCost>> result = new MediatorLiveData<>();
+        Runnable combine = () -> {
+            if (recipes.getValue() != null && lines.getValue() != null) {
+                result.setValue(RecipeWithCost.combine(recipes.getValue(), lines.getValue()));
+            }
+        };
+        result.addSource(recipes, ignored -> combine.run());
+        result.addSource(lines, ignored -> combine.run());
+        return result;
+    }
+
     /** Lignes d'ingrédients détaillées d'une recette. */
     public LiveData<List<RecipeIngredientDetail>> getRecipeLines(long recipeId) {
         return recipeIngredientDao.getDetailsForRecipe(recipeId);
-    }
-
-    /** Toutes les lignes détaillées : permet de calculer à la volée le coût de chaque recette. */
-    public LiveData<List<RecipeIngredientDetail>> getAllRecipeLines() {
-        return recipeIngredientDao.getAllDetails();
     }
 
     /**
@@ -218,6 +242,20 @@ public class PatisserieRepository {
     /** Encaisse le reste à payer d'une commande. */
     public void settleOrder(long orderId) {
         executor.execute(() -> orderDao.settle(orderId));
+    }
+
+    /**
+     * Trie par nom selon l'ordre alphabétique français (accents et ligatures compris :
+     * « Œufs » entre « Levure » et « Sucre »), ce que SQLite ne sait pas faire.
+     */
+    private static <T> LiveData<List<T>> sortedByName(LiveData<List<T>> source, Function<T, String> name) {
+        return Transformations.map(source, list -> {
+            Collator collator = Collator.getInstance(Locale.FRENCH);
+            collator.setStrength(Collator.PRIMARY);
+            List<T> sorted = new ArrayList<>(list);
+            sorted.sort((a, b) -> collator.compare(name.apply(a), name.apply(b)));
+            return sorted;
+        });
     }
 
     private <T> void post(@Nullable ResultCallback<T> callback, T result) {
